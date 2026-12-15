@@ -1,0 +1,16 @@
+FLIGHT DYNAMICS - NAVIGATION INTERFACE
+
+Source: PlantModel_Flight_Work
+Duration: 10 seconds
+Number of samples: 1015
+Time step: Variable-step (average approximately 0.00987 s)
+
+Available true-state signals:
+Position (X_e): m
+Velocity (V_e): m/s
+Euler angles (Euler): rad [roll, pitch, yaw]
+Angular rates (pqr): rad/s
+Acceleration (A_b): m/s^2
+
+Coordinate frame: Flat Earth reference frame; axis directions not yet verified.
+GPS signal-loss fault injection is handled by the Navigation track, not Flight Dynamics.
