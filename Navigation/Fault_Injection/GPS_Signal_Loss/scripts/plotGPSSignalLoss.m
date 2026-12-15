@@ -6,7 +6,7 @@ function plotGPSSignalLoss(healthyGPS, faultyGPS)
 %   healthyGPS - Original healthy GPS measurements.
 %   faultyGPS  - GPS measurements after signal-loss injection.
 
-    % Validate required fields
+    % Validate input structures
     requiredFields = {'time', 'position', 'valid'};
 
     if ~isstruct(healthyGPS) || ~isscalar(healthyGPS) || ...
@@ -25,20 +25,17 @@ function plotGPSSignalLoss(healthyGPS, faultyGPS)
         end
     end
 
-    if ~isequal(healthyGPS.time, faultyGPS.time) || ...
-            ~isequal(size(healthyGPS.position), size(faultyGPS.position))
-
-        error('plotGPSSignalLoss:DataMismatch', ...
-            'Healthy and faulty GPS data must have matching dimensions.');
-    end
-
+    % Validate data dimensions and timestamps
     gpsTime = healthyGPS.time(:);
+    numSamples = numel(gpsTime);
 
-    if size(healthyGPS.position, 2) ~= 3 || ...
-            numel(gpsTime) ~= size(healthyGPS.position, 1)
+    if ~isequal(gpsTime, faultyGPS.time(:)) || ...
+            ~isequal(size(healthyGPS.position), [numSamples, 3]) || ...
+            ~isequal(size(faultyGPS.position), [numSamples, 3]) || ...
+            numel(faultyGPS.valid) ~= numSamples
 
         error('plotGPSSignalLoss:InvalidDimensions', ...
-            'GPS position must have size N x 3.');
+            'GPS data must have matching timestamps and N x 3 positions.');
     end
 
     % Identify lost GPS samples
@@ -48,34 +45,50 @@ function plotGPSSignalLoss(healthyGPS, faultyGPS)
     figure('Name', 'GPS Signal Loss Analysis', ...
         'NumberTitle', 'off');
 
-    % Plot first position component
-    plot(gpsTime, healthyGPS.position(:, 1), ...
-        'b-', 'LineWidth', 1.5);
+    % Create three vertically stacked plots
+    tiledlayout(3, 1, 'TileSpacing', 'compact');
 
-    hold on;
+    for component = 1:3
 
-    plot(gpsTime, faultyGPS.position(:, 1), ...
-        'r--', 'LineWidth', 1.5);
+        nexttile;
 
-    % Mark GPS signal-loss interval
-    if any(lossMask)
-        xline(faultyGPS.fault.startTime, ...
-            'k--', 'Fault Start', 'LineWidth', 1.2);
+        % Plot healthy GPS
+        plot(gpsTime, healthyGPS.position(:, component), ...
+            'b-', 'LineWidth', 1.5);
 
-        xline(faultyGPS.fault.endTime, ...
-            'k--', 'Fault End', 'LineWidth', 1.2);
+        hold on;
+
+        % Plot faulty GPS
+        plot(gpsTime, faultyGPS.position(:, component), ...
+            'r--', 'LineWidth', 1.5);
+
+        % Mark fault interval
+        if any(lossMask)
+            xline(faultyGPS.fault.startTime, ...
+                'k--', 'Fault Start', 'LineWidth', 1.2);
+
+            xline(faultyGPS.fault.endTime, ...
+                'k--', 'Fault End', 'LineWidth', 1.2);
+        end
+
+        % Format plot
+        ylabel(sprintf('Component %d (m)', component));
+
+        title(sprintf('GPS Position Component %d', component));
+
+        grid on;
+
+        if component == 1
+            legend('Healthy GPS', 'Faulty GPS', ...
+                'Location', 'best');
+        end
+
+        hold off;
+
     end
 
-    % Figure formatting
     xlabel('Time (seconds)');
-    ylabel('Position Component 1 (m)');
 
-    title('Healthy vs Faulty GPS Position');
-
-    legend('Healthy GPS', 'Faulty GPS', ...
-        'Location', 'best');
-
-    grid on;
-    hold off;
+    sgtitle('Healthy vs Faulty GPS Position');
 
 end
