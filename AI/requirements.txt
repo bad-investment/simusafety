@@ -1,0 +1,14 @@
+# Core data & classical ML
+pandas
+numpy
+scikit-learn
+joblib
+
+# Deep Learning & training utilities
+torch
+tensorboard
+tqdm
+
+# Visualization & Jupyter Notebook
+matplotlib
+notebook
