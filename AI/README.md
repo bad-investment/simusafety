@@ -23,9 +23,12 @@ AI/
 ├── .gitignore                       # Ignores local venv/ and .ipynb_checkpoints/
 ├── data/
 │   └── GPS_Signal_Loss_Dataset.csv  # Initial GPS Signal Loss dataset (101 rows × 10 cols)
+├── Models/
+│   └── pytorch_gps_model.pt         # Saved PyTorch 2-output model + scaler
 ├── notebooks/
 │   └── 01_pytorch_multioutput_model.ipynb  # Single 2-output PyTorch model + plots
-├── pytorch_gps_model.pt             # Saved PyTorch 2-output model + scaler
+├── Reports/
+│   └── AI_Team_GPS_Fault_Detection_Report.docx  # Team technical report for review
 └── venv/                            # Local Python 3.12.3 virtual environment (not tracked in git)
 ```
 
@@ -80,8 +83,9 @@ jupyter notebook
 - Set up the `AI/` workspace structure (`data/`, `notebooks/`, `venv/`, `requirements.txt`).
 - Imported and cleaned `GPS_Signal_Loss_Dataset.csv`.
 - Installed and verified `torch`, `matplotlib`, `tensorboard`, and `tqdm` in `AI/venv` (`pip check` passed with zero dependency conflicts).
-- Built and executed `notebooks/01_pytorch_multioutput_model.ipynb`: a **single PyTorch neural network (`GPSFaultNet`, 7 inputs → 2 outputs)** predicting `GPS_Available` and `FaultLabel` simultaneously, with `matplotlib` training curves & confusion matrices and weights saved to `pytorch_gps_model.pt`.
+- Built and executed `notebooks/01_pytorch_multioutput_model.ipynb`: a **single PyTorch neural network (`GPSFaultNet`, 7 inputs → 2 outputs)** predicting `GPS_Available` and `FaultLabel` simultaneously, with `matplotlib` training curves & confusion matrices and weights saved to `Models/pytorch_gps_model.pt`.
+- Prepared the Word report (`Reports/AI_Team_GPS_Fault_Detection_Report.docx`) with dataset cleaning summary, custom neural network architecture diagram, and notebook training/confusion-matrix visuals.
 
 ### Current Focus & Next Steps
-- **MATLAB Integration:** Package a clean `predict.py` inference script loading `pytorch_gps_model.pt` and test calling it from MATLAB via `pyenv` and `pyrunfile`.
+- **MATLAB Integration:** Package a clean `predict.py` inference script loading `Models/pytorch_gps_model.pt` and test calling it from MATLAB via `pyenv` and `pyrunfile`.
 - **Scaling Up:** Retrain and evaluate on larger multi-fault datasets from the Navigation team.
