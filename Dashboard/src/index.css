@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  /* Bright daytime sky & clouds aviation theme */
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --surface-elevated: rgba(224, 242, 254, 0.75);
+  --border: rgba(255, 255, 255, 0.92);
+  --border-subtle: rgba(14, 116, 204, 0.18);
+  --text: #0f2b4c;
+  --muted: #4b6b8a;
+  --header-text: #ffffff;
+  --header-muted: rgba(240, 249, 255, 0.9);
+  --accent: #0284c7;
+  --shadow: 0 12px 32px rgba(9, 77, 145, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  line-height: 1.5;
+  /* Clear azure sky fading into sunlit airy clouds */
+  background:
+    radial-gradient(circle at 96% 42%, rgba(255, 255, 255, 0.85) 0%, rgba(224, 242, 254, 0.45) 26%, transparent 55%),
+    radial-gradient(circle at 14% 88%, rgba(255, 255, 255, 0.9) 0%, transparent 40%),
+    radial-gradient(circle at 52% 96%, rgba(255, 255, 255, 0.92) 0%, transparent 46%),
+    radial-gradient(circle at 22% 14%, rgba(255, 255, 255, 0.28) 0%, transparent 32%),
+    linear-gradient(180deg, #0b6fd3 0%, #1d91e8 36%, #64baf5 68%, #cbe9fc 88%, #f0f9ff 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
