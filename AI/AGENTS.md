@@ -23,9 +23,12 @@ AI/
 ├── .gitignore                       # Ignores venv/ and .ipynb_checkpoints/
 ├── data/
 │   └── GPS_Signal_Loss_Dataset.csv  # Working copy of initial GPS Signal Loss dataset
+├── Models/
+│   └── pytorch_gps_model.pt         # Saved PyTorch 2-output model + scaler parameters
 ├── notebooks/
 │   └── 01_pytorch_multioutput_model.ipynb  # Single 2-output PyTorch model + plots
-├── pytorch_gps_model.pt             # Saved PyTorch 2-output model + scaler parameters
+├── Reports/
+│   └── AI_Team_GPS_Fault_Detection_Report.docx  # Word report + architecture & notebook visuals
 └── venv/                            # Local Python 3.12.3 virtual environment (gitignored)
 ```
 
@@ -71,10 +74,11 @@ AI/
 - Created `AI/` workspace (`data/`, `notebooks/`, `venv/`, `requirements.txt`, `.gitignore`).
 - Copied `GPS_Signal_Loss_Dataset.csv` into `AI/data/`.
 - Added and verified `torch`, `matplotlib`, `tensorboard`, and `tqdm` inside `AI/venv/`.
-- Built, executed, and verified `notebooks/01_pytorch_multioutput_model.ipynb` — **one PyTorch `GPSFaultNet` model (7 inputs → 2 outputs: `GPS_Available`, `FaultLabel`)** with `matplotlib` loss/accuracy curves & confusion matrices, reaching 100% test accuracy on the 21-sample test split and saving weights + scaler params to `AI/pytorch_gps_model.pt`.
+- Built, executed, and verified `notebooks/01_pytorch_multioutput_model.ipynb` — **one PyTorch `GPSFaultNet` model (7 inputs → 2 outputs: `GPS_Available`, `FaultLabel`)** with `matplotlib` loss/accuracy curves & confusion matrices, reaching 100% test accuracy on the 21-sample test split and saving weights + scaler params to `AI/Models/pytorch_gps_model.pt`.
+- Generated architecture diagram, notebook training & confusion-matrix screenshots, and the Word technical report in `AI/Reports/`.
 
 ### Next Up
-1. Prepare a clean `predict.py` inference wrapper loading `pytorch_gps_model.pt` for MATLAB `pyenv` / `pyrunfile` integration testing.
+1. Prepare a clean `predict.py` inference wrapper loading `Models/pytorch_gps_model.pt` for MATLAB `pyenv` / `pyrunfile` integration testing.
 2. Re-train and validate properly once the Navigation team provides larger multi-run / multi-fault datasets.
 
 ---
